@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Embodied_Perception_Head_AISCAD_Sim.scadz`](./aiscad/Embodied_Perception_Head_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/embodied_perception_head_aiscad_sim.gif`](./aiscad/embodied_perception_head_aiscad_sim.gif)。
+- 全仓统一舵机清单为 **16 通道单板 PCA9685 架构（`2× MG996R` 颈/下颌 + `14× MG90S` 五官表情）**，消除旧文档“19 颗 SG90”口径歧义。
+- 针对 Issue #1 补充八盘零件分模块装配索引 [`打印文件/MODULE_PART_MAP.md`](./打印文件/MODULE_PART_MAP.md)、三维总装空间参考模型 [`打印文件/assembled_preview/bionic_head_assembled_reference.stl`](./打印文件/assembled_preview/bionic_head_assembled_reference.stl) 与电子托盘 [`cad_parametric/stl/head_neck_mount_and_pca_tray.stl`](./cad_parametric/stl/head_neck_mount_and_pca_tray.stl)。
+- 解耦串口通信层 [`程序/ServoPY/serial_link.py`](./程序/ServoPY/serial_link.py) 并新增 TTS 语音能量口型同步模块 [`程序/ServoPY/lip_sync.py`](./程序/ServoPY/lip_sync.py) 及 ESP32-S3 固件编译 CI。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
