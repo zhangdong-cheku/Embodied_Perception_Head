@@ -1,0 +1,39 @@
+# OS & desktop metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office & CAD temporary lock files
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*.lck
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+temp_wheels/
+*.egg-info/
+.pytest_cache/
+
+# Arduino / PlatformIO / C++ build artifacts
+build/
+.pio/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+
+# IDE & editor settings
+.vscode/
+.idea/
+*.sublime-workspace

@@ -1,0 +1,33 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# CAD & 3D Printing binary files
+*.SLDPRT binary
+*.sldprt binary
+*.SLDASM binary
+*.sldasm binary
+*.STL binary
+*.stl binary
+*.STEP binary
+*.step binary
+*.STP binary
+*.stp binary
+*.3mf binary
+*.3MF binary
+
+# Media & Documents
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.pdf binary
+*.xlsx binary
+*.xls binary
+*.docx binary
+*.doc binary
+*.zip binary
+*.7z binary

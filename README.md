@@ -1,84 +1,158 @@
-# Embodied-Perception-Head
-具身感知头（Embodied Perception Head）
+<div align="center">
 
-<p align="center">  
-  <img src="pictures/仿生头.jpg" width="800"/>
-  
-项目简介
-欢迎来到开源仿生人头项目！这是一个致力于设计和构建高度仿真、可交互的仿生人头的开源项目。我们的目标是创建一个平台，让爱好者、学生和研究人员能够探索机器人学、人工智能和人机交互的前沿技术。
-主要特性
-高度仿真的外观：采用 3D 打印技术和精细的外部处理，打造逼真的面部外观。
-丰富的表情模拟：通过多舵机驱动，实现包括微笑、皱眉、惊讶、愤怒等多种复杂面部表情。
-灵动的眼部运动：独立控制的眼球转动和眨眼功能，增强交互的生动性。
-模块化设计：硬件和软件均采用模块化架构，便于组装、调试、维修和功能扩展。
-完全开源：所有设计文件（3D 模型、电路原理图）和源代码均免费开放，鼓励社区贡献和二次开发。
-硬件需求
-电子元件
-微控制器：推荐使用Banana Pi BPI-F3/Raspberry Pi 4 作为主控制器。
-伺服电机 (Servo Motors)：
-19 个标准舵机（如 SG90）用于控制面部表情。
-2 个高精度舵机（如 MG996R）用于控制眼球和颈部。
-电源模块：
-一个 5V直流电源适配器。
-一个舵机驱动板（如 PCA9685），用于扩展 PWM 输出通道。
-传感器 (可选)：
-摄像头模块，用于视觉输入。
-麦克风模块，用于语音识别。
-结构件：
-3D 打印的头部骨架、面板和外壳。
-用于连接和固定的螺丝、螺母、轴承等五金件。
-弹性材料（如硅胶、热塑性弹性体）用于制作面部皮肤（可选）。
-工具
-3D 打印机
-螺丝刀、钳子等基础手工工具
-电烙铁和焊锡（用于焊接电路）
-电脑（用于编程和设计）
-软件需求
-开发环境：
-Arduino IDE (用于为 Arduino 编程)
-Python 3.x (用于在 Banana Pi BPI-F3/Raspberry Pi 4上运行高级控制逻辑或上位机程序)
+# Embodied Perception Head
 
-Embodied Perception Head (Embodied perception head)
-Project Introduction
-Welcome to the open-source Bionic Human Head project! This is an open-source project dedicated to designing and building highly realistic and interactive bionic human heads. Our goal is to create a platform that enables enthusiasts, students and researchers to explore the cutting-edge technologies in robotics, artificial intelligence and human-computer interaction.
-Main features
-Highly realistic appearance: Utilizing 3D printing technology and meticulous external processing, it creates a lifelike facial look.
-Rich expression simulation: Through multi-servo drive, it realizes a variety of complex facial expressions including smiling, frowning, surprise, anger, etc.
-Dynamic eye movements: Independently controlled eye rotation and blinking functions enhance the vividness of interaction.
-Modular design: Both hardware and software adopt a modular architecture, facilitating assembly, debugging, maintenance, and functional expansion.
-Completely open source: All design files (3D models, circuit diagrams) and source codes are freely accessible, encouraging community contributions and secondary development.
-Hardware requirements
-Electronic components
-Microcontroller: It is recommended to use Banana Pi BPI-F3/Raspberry Pi 4 as the main controller.
-Servo Motors
-Nineteen standard servos (such as the SG90) are used to control facial expressions.
-Two high-precision servos (such as MG996R) are used to control the eyes and neck.
-Power module
-A 5V DC power adapter.
-A servo driver board (such as PCA9685) is used to expand the PWM output channel.
-Sensor (optional) :
-Camera module for visual input.
-Microphone module for speech recognition.
-Structural components
-3D-printed head skeleton, panel and shell.
-Hardware parts such as screws, nuts and bearings used for connection and fixation.
-Elastic materials (such as silicone and thermoplastic elastomers) are used to make facial skin (optional).
-Tools
-3D printer
-Basic hand tools such as screwdrivers and pliers
-Soldering iron and solder (for soldering circuits)
-Computer (for programming and design）
-Software requirements
-Development environment
-Arduino IDE (for programming Arduino)
-Python 3.x (for running advanced control logic or host computer programs on Banana Pi BPI-F3/Raspberry Pi 4)
+**开源多自由度仿生具身感知头**  
+8 盘 Bambu Studio 3MF 打印工程 · 16 路 PCA9685 舵机表情控制 · ESP32-S3 串口固件 · Python 图形上位机与 11 套表情脚本
 
-<p align="center">  
-  <img src="pictures/仿生头.gif" width="800"/>
-  
-## 致谢
-感谢项目组成员陆博伟在项目迭代与数据处理中做出的贡献，感谢张东老师在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59f00.svg)](./LICENSE)
+[![Hardware](https://img.shields.io/badge/Hardware-ESP32--S3%20%2B%20PCA9685-2563eb.svg)](#16-路舵机通道映射表)
+[![3D Print](https://img.shields.io/badge/3D%20Print-Bambu%20Studio%208--Plate%203MF-0f766e.svg)](#目录结构与-3mf-打印说明)
+[![Ecosystem](https://img.shields.io/badge/MOOC2.AI-张工的车库-7c3aed.svg)](https://mooc2.ai)
 
-## 加入社区
-<p align="center">  
-  <img src="QQ群/QQ群.png" width="400"/>
+**简体中文** | [English](./README_EN.md)
+
+</div>
+
+---
+
+<p align="center">
+  <img src="./pictures/仿生头.jpg" alt="具身感知头实物外观" width="680"/>
+</p>
+
+## 项目简介
+
+**Embodied_Perception_Head（具身感知头）** 是由 **墨刻具身工场 · 张工的车库 · [MOOC2.AI](https://mooc2.ai)** 开源的可交互仿生机器人头部平台（基于 **MIT 协议** 开源）。
+
+系统采用模块化 3D 打印机械骨架，通过 **ESP32-S3 + PCA9685（16 路 PWM 驱动板）** 驱动眼球上下/左右联动、四眼睑独立眨眼、四路眉毛表情、上下唇口型与颈部/下颌大扭矩运动，并附带完整的 **Python Tkinter 上位机（`ZS_BOX.py`）与 11 套预设表情动画脚本**，适用于人机交互（HRI）、情感计算、语音口型同步与具身智能教学科研。
+
+<p align="center">
+  <img src="./pictures/仿生头.gif" alt="具身感知头面部表情动态演示" width="680"/>
+</p>
+
+---
+
+## 核心特性
+
+- **16 路细腻面部表情与眼动**：支持双眼球俯仰/偏航联动、四眼睑独立眨眼、四路眉毛挑动/皱眉以及四路唇角口型控制，并内置舵机 5 秒空闲保护机制。
+- **开箱即用的 8 盘 3MF 打印包**：[`打印文件/仿生头.3mf`](./打印文件/仿生头.3mf) 已针对 Bambu Studio 排好 8 盘打印布局，打开即可直接切片。
+- **功能完善的桌面控制上位机**：[`程序/ServoPY/ZS_BOX.py`](./程序/ServoPY/ZS_BOX.py) 提供 16 通道独立/联动滑块、中位/限位安全边界校准、动作录制导出（CSV）与脚本回放。
+- **11 套开箱表情脚本**：内置中性、微笑、惊讶、悲伤、愤怒、眨眼、眼球运动、眉毛演示、说话口型、完整表情演示及舵机极限自检脚本。
+
+---
+
+## 目录结构与 3MF 打印说明
+
+```text
+Embodied_Perception_Head/
+├── BOM/
+│   └── BOM.xlsx                       # 硬件物料清单（舵机、PCA9685、紧固件）
+├── 打印文件/
+│   └── 仿生头.3mf                     # Bambu Studio 8 盘排版 3D 打印工程文件
+├── 程序/
+│   ├── Servo/
+│   │   └── Servo.ino                  # ESP32-S3 + PCA9685 16 路串口舵机控制固件
+│   └── ServoPY/
+│       ├── ZS_BOX.py                  # Python Tkinter 仿生头桌面控制上位机
+│       ├── requirements.txt           # Python 依赖清单（pyserial）
+│       ├── servo_config.json          # 16 路舵机限位（min/mid/max）校准配置
+│       ├── servo_scripts.json         # 上位机内置动作脚本索引
+│       ├── generate_expression_scripts.py  # 表情脚本批量生成工具
+│       ├── recalculate_mid_values.py / update_expression_scripts.py / test_servo_limits.py
+│       └── 表情脚本/                  # 01_中性表情 ~ 10_说话口型演示 & 99_舵机极限测试
+├── pictures/                          # 外观图与表情动作 GIF
+├── QQ群/                              # 开源社区交流群二维码
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE                            # MIT 开源许可证
+```
+
+> [!NOTE]
+> **关于 `打印文件/仿生头.3mf` 在 Bambu Studio 中显示为分盘打散件（响应 Issue #1）**  
+> `仿生头.3mf` 是为 **直接 3D 打印** 而预先排版的 **8 盘（Plate 1 ~ Plate 8）切片工程文件**，因此打开后会以平铺待打印零件形态分布于 8 个打印盘上，而非总装预览形态。装配时建议先对照上方实物照片/GIF 与下方 16 路舵机通道表按模块（眼部模组 → 眉毛模组 → 唇部模组 → 颈部支架）逐一组装并在上电归中后再紧固摇臂。
+
+---
+
+## 硬件物料清单（BOM）
+
+> 整理自 [`BOM/BOM.xlsx`](./BOM/BOM.xlsx) 与固件实际硬件配置：
+
+| 序号 | 器件名称 | 规格型号 | 数量 | 说明 |
+|---:|---|---|---:|---|
+| 1 | 微型舵机 | MG90S（90s 金属齿轮） | 14~20 | 表情驱动核心（单块 PCA9685 占通道 2~15，共 14 路；预留备用与扩展） |
+| 2 | 高扭矩舵机 | MG996R | 1~2 | 通道 0~1，用于颈部/下颌大负载关节 |
+| 3 | PWM 驱动板 | PCA9685（16 路 I2C） | 1~2 | 默认地址 `0x40`（扩展超过 16 路时级联第 2 块） |
+| 4 | 主控板 | ESP32-S3（推荐 ESP32-S3-DEV-KIT-NXR8） | 1 | 运行 `Servo.ino`，可外接 PC / 树莓派 / Banana Pi BPI-F3 |
+| 5 | 电源与线材 | 5V 大电流稳压电源（建议 ≥ 5A）+ 杜邦线 | 1 套 | PCA9685 `V+` 独立供电并与 ESP32-S3 共地 |
+| 6 | 3D 打印件 | 见 [`打印文件/仿生头.3mf`](./打印文件/仿生头.3mf) | 1 套 | 共 8 盘打印件（推荐 PLA / PETG） |
+| 7 | 紧固件 | M2 / M3 / M4 螺钉及 M3 / M4 塞打螺丝 | 若干 | 关节铰接与壳体紧固 |
+
+---
+
+## 16 路舵机通道映射表
+
+固件与上位机采用统一的 **ESP32-S3（`SDA = GPIO 8`, `SCL = GPIO 9`）→ PCA9685（`0x40`, `50 Hz`）** 通道定义：
+
+| PCA9685 通道 | 舵机型号 | 对应部位 | 默认校准范围（`servo_config.json`） |
+|---:|---|---|---|
+| `0` | MG996R | 颈部 / 下颌主关节 0 | `79° ~ 103°`（中位 `90°`） |
+| `1` | MG996R | 颈部 / 下颌主关节 1 | `0° ~ 180°`（中位 `90°`） |
+| `2` / `3` | MG90S | 右上唇 / 左上唇（成对反向联动） | `64°~114°` / `84°~131°` |
+| `4` / `5` | MG90S | 右下唇 / 左下唇（成对反向联动） | `46°~119°` / `45°~125°` |
+| `6` / `7` | MG90S | 右上眼睑 / 左上眼睑 | `47°~107°` / `66°~127°` |
+| `8` / `9` | MG90S | 右下眼睑 / 左下眼睑 | `71°~119°` / `53°~94°` |
+| `10` / `11` | MG90S | 左右眼球上下 / 左右眼球左右 | `78°~136°` / `71°~108°` |
+| `12` / `13` | MG90S | 右眉毛外 / 右眉毛内 | `23°~101°` / `62°~107°` |
+| `14` / `15` | MG90S | 左眉毛外 / 左眉毛内 | `43°~70°` / `90°~140°` |
+
+---
+
+## 快速开始
+
+### 1. 烧录 ESP32-S3 固件
+1. 在 Arduino IDE 中安装 `Adafruit PWM Servo Driver Library`。
+2. 打开 [`程序/Servo/Servo.ino`](./程序/Servo/Servo.ino)，确认 I2C 引脚（`SDA_PIN = 8`, `SCL_PIN = 9`）并烧录至 ESP32-S3。
+3. 串口监视器（`115200 bps`）支持直接调试指令：`S<通道号>,<角度>`（例如 `S10,90`），发送 `DEBUG` 可开关调试日志。
+
+### 2. 启动 Python 表情控制上位机
+```bash
+cd 程序/ServoPY
+pip install -r requirements.txt
+python ZS_BOX.py
+```
+1. 在界面顶部选择 ESP32-S3 对应串口并点击连接。
+2. 首次装配务必先通过单通道滑块微调并保存每个舵机的最小/中位/最大角度至 `servo_config.json`，再运行 `表情脚本/` 中的预设动画（如 `02_微笑表情.txt`、`06_眨眼动画.txt`、`10_说话口型演示.txt`）。
+
+---
+
+## MOOC2.AI · 墨刻具身工场开源生态
+
+| 类别 | 开源仓库 | 简介 |
+|---|---|---|
+| 参数化 CAD & 仿真 | [AISCAD](https://github.com/zhangdong-cheku/AISCAD) | 开源参数化 3D CAD、`.scadz` 多零件拆装、MuJoCo/Rapier 物理仿真、FEM 与离线 AI 建模工作台 |
+| 感知与遥操作 | **[Embodied_Perception_Head](https://github.com/zhangdong-cheku/Embodied_Perception_Head)** | **本项目**：16 路舵机仿生具身感知头（8 盘 3MF + ESP32-S3 + Python 表情上位机） |
+| 感知与遥操作 | [Embodied_Learning_Operator](https://github.com/zhangdong-cheku/Embodied_Learning_Operator) | 4 路 AS5600 具身学习操控器（ESP32-S3 UDP + PyBullet URDF） |
+| 感知与遥操作 | [Hand-Vision-Perception-System](https://github.com/zhangdong-cheku/Hand-Vision-Perception-System) | 手部视觉姿态感知与人机交互系统 |
+| 感知与遥操作 | [Robotic-Arm-Teleoperation-System](https://github.com/zhangdong-cheku/Robotic-Arm-Teleoperation-System) | 机械臂远程遥操作系统 |
+| 机械臂与关节 | [6-DOF_Articulated_Robot_ArmV1](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) | 低成本 3D 打印六自由度关节式机械臂 |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V1](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V1) | 70.115:1 行星摆线复合减速机 |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V2](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2) | 225:1 双摆线关节执行器 |
+| 机械臂与关节 | [MOOC2_ROBOT](https://github.com/zhangdong-cheku/MOOC2_ROBOT) | 木克兔桌面具身机械臂 |
+| 末端执行器 | [Multi-Finger-Dexterous-Manipulator](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) | 10 舵机五指灵巧操作手 |
+| 末端执行器 | [Rotary_Gripper_EE](https://github.com/zhangdong-cheku/Rotary_Gripper_EE) | 旋转手腕开合夹爪末端执行器 |
+| 移动与整机平台 | [VLS-AGV](https://github.com/zhangdong-cheku/VLS-AGV) | 垂直滑台自主机器人小车 |
+| 移动与整机平台 | [Dual-Arm_Wheeled_Robot](https://github.com/zhangdong-cheku/Dual-Arm_Wheeled_Robot) | 双臂轮式具身机器人整机路线图 |
+
+---
+
+## 致谢与社区
+
+感谢项目组成员 **陆博伟** 在项目结构设计、表情控制软件与调试中做出的贡献，感谢 **张冬老师** 在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+
+<p align="center">
+  <img src="./QQ群/QQ群.png" alt="开源社区交流 QQ 群二维码" width="320"/>
+</p>
+
+## 开源协议
+
+本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
