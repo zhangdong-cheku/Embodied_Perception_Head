@@ -2,6 +2,15 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.2.0] - 2026-12-18
+
+### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
+- **代码优化**：修复 `程序/Servo/Servo.ino` 中 **3 处真实硬件缺陷**：(1) 修正 `syncJawServos()` 在 PCA9685 自动递增事务中多余写入 `0x0A` 导致通道 1/2 寄存器错位污染的严重 I2C Bug；(2) 补全 `servoTypes[16]` 通道 14–15 的 MG90S 类型声明；(3) 修复 `servoHoldPosition[16]` 仅初始化首元素导致其余通道默认为 `0°` 的问题。
+- **代码优化**：新增无界面安全校验与批量指令编译器 [`程序/ServoPY/expression_engine.py`](./程序/ServoPY/expression_engine.py)：加载 `servo_config.json` 对全部 11 套表情脚本进行角度安全越界审计并输出批量帧 `S<ch>,<ang>;...`。
+- **代码优化**：新增 3 项 `pytest` 单元测试（[`tests/test_expression_engine.py`](./tests/test_expression_engine.py)）对真实配置文件与全部 11 套表情脚本执行回归校验。
+- **设计优化**：新增兼容 `AISCAD` 的参数化模型 `cad_parametric/head_neck_mount_and_pca_tray.scad` 与工程设计优化报告 `docs/DESIGN_OPTIMIZATION.md`。
+- **中英文系统说明与全套方案**：新增 `docs/SYSTEM_SPEC_ZH.md`、`docs/SYSTEM_SPEC_EN.md`、`docs/FULL_SOLUTION_ZH.md`、`docs/FULL_SOLUTION_EN.md` 及机读 `BOM/BOM.csv`。
+
 ## [v1.1.0] - 2026-12-18
 
 ### 整理与升级 / Repository Upgrade & Standardization

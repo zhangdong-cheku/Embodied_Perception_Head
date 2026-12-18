@@ -125,6 +125,22 @@ python ZS_BOX.py
 
 ---
 
+## 完整项目全套方案与工程文档
+
+本项目已配备 **代码优化、参数化设计优化（兼容 AISCAD）、中英文系统规格说明书、全套复刻方案与自动化单元测试**：
+
+| 交付模块 | 路径 | 说明 |
+|---|---|---|
+| **中文系统技术说明** | [`docs/SYSTEM_SPEC_ZH.md`](./docs/SYSTEM_SPEC_ZH.md) | 总体架构、机械/电气供电规范、通信协议帧格式与故障排查 |
+| **English System Spec** | [`docs/SYSTEM_SPEC_EN.md`](./docs/SYSTEM_SPEC_EN.md) | Full English architecture, power budget, protocol & safety spec |
+| **完整项目全套方案** | [`docs/FULL_SOLUTION_ZH.md`](./docs/FULL_SOLUTION_ZH.md) / [English](./docs/FULL_SOLUTION_EN.md) | 采购预算、打印工艺、分步装配、分级上电与整机验收清单 |
+| **设计与代码优化报告** | [`docs/DESIGN_OPTIMIZATION.md`](./docs/DESIGN_OPTIMIZATION.md) | 公差补偿、DFM、散热配电与固件/软件优化详解 |
+| **参数化 CAD 模型** | [`cad_parametric/head_neck_mount_and_pca_tray.scad`](./cad_parametric/head_neck_mount_and_pca_tray.scad) | 可在 [AISCAD](https://github.com/zhangdong-cheku/AISCAD) 中直接调参仿真与导出 STL |
+| **机读物料清单** | [`BOM/BOM.csv`](./BOM/BOM.csv) | UTF-8 BOM 格式，Excel 直接打开无乱码 |
+| **Python SDK 与单测** | [`程序/ServoPY/expression_engine.py`](./程序/ServoPY/expression_engine.py) · [`tests/test_expression_engine.py`](./tests/test_expression_engine.py) | 运行 `pytest -v tests/test_expression_engine.py` 一键验收 |
+
+---
+
 ## MOOC2.AI · 墨刻具身工场开源生态
 
 | 类别 | 开源仓库 | 简介 |

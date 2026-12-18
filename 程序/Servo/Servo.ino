@@ -512,14 +512,13 @@ void setJawServosSync(int angle) {
   Wire.beginTransmission(PCA9685_ADDRESS);
   
   // 舵机0的通道寄存器地址
-  Wire.write(0x06); // LED0_ON_L
+  Wire.write(0x06); // LED0_ON_L（启用自动递增模式，连续写入通道0与通道1共8字节）
   Wire.write(0);    // LED0_ON_L
   Wire.write(0);    // LED0_ON_H
   Wire.write(pulse0 & 0xFF);  // LED0_OFF_L
   Wire.write(pulse0 >> 8);    // LED0_OFF_H
   
-  // 舵机1的通道寄存器地址
-  Wire.write(0x0A); // LED1_ON_L
+  // 自动递增后当前寄存器已位于 0x0A (LED1_ON_L)，切勿重复写入寄存器地址 0x0A
   Wire.write(0);    // LED1_ON_L
   Wire.write(0);    // LED1_ON_H
   Wire.write(pulse1 & 0xFF);  // LED1_OFF_L
