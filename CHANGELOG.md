@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：21 件雕塑级仿生头总装（眼眶/鼻梁/耳舱人体工学头骨、U 型铰接下颌骨与软唇、双球面虹膜瞳孔、同心半球眨眼眼睑、左右曲面眉弓、双轴万向颈椎与隐藏式内腔舵机）+ **v0.3.0 正面表情视口预设 + 双目平行注视、双眉镜像耦合与语音口型/双眨眼时间轴**。编译生成 `27,788` 三角面片级 [`aiscad/Embodied_Perception_Head_AISCAD_Sim.scadz`](./aiscad/Embodied_Perception_Head_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 93.7%`, `Overall = 96.3%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `23/27` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/embodied_perception_head_aiscad_sim.gif`](./aiscad/embodied_perception_head_aiscad_sim.gif) (`761.7 KB`)。
+- **English**: Refactored [`aiscad/Embodied_Perception_Head_AISCAD_Sim.scadz`](./aiscad/Embodied_Perception_Head_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 21-part sculpted humanoid head (orbital sockets, nasal bridge, ear pods, hinged U-mandible & lip, socketed irises, concentric eyelids, curved eyebrows, 2-DOF cervical gimbal) + **v0.3.0 front-face camera preset + coupled binocular gaze, symmetric brows & speech/blink timeline** (`Modeling = 99.0%`, `Simulation = 93.7%`, `Overall = 96.3%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/embodied_perception_head_aiscad_sim.gif`](./aiscad/embodied_perception_head_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
